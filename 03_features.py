@@ -14,6 +14,8 @@ def describe(psmiles):
         "rings": Descriptors.NumAromaticRings(mol),
         "rot": rot,
         "rot_frac": rot / mol.GetNumHeavyAtoms(),
+        "hbd": Descriptors.NumHDonors(mol),
+        "tpsa": Descriptors.TPSA(mol),
     })
 
 X = df["psmiles"].apply(describe)
@@ -21,3 +23,5 @@ X["tg"] = df["tg"]
 
 print(X.head())
 print(X.corr()["tg"])
+
+X.to_csv("data/features.csv", index=False)
